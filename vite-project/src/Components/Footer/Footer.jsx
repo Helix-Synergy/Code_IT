@@ -7,15 +7,63 @@ import { LuMail } from "react-icons/lu";
 import { BsSend } from "react-icons/bs";
 import "./Footer.css";
 import { useNavigate } from 'react-router-dom';
-import {useState} from "react"
+import {useState, useEffect, useRef} from "react"
 import axios from "axios"
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
+import { FaUsers, FaEye } from "react-icons/fa";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 const Footer = () => {
 const [email, setEmail] = useState("");
 const [loading, setLoading] = useState(false);
+const [visitorStats, setVisitorStats] = useState({ totalVisitors: 0, onlineNow: 0 });
+const hasTracked = useRef(false);
+
+// Visitor Counter Logic
+useEffect(() => {
+  const trackVisit = async () => {
+    if (hasTracked.current) return;
+    hasTracked.current = true;
+    
+    try {
+      // Get or create sessionId
+      let sessionId = localStorage.getItem("visitorSessionId");
+      if (!sessionId) {
+        sessionId = `sess_${Math.random().toString(36).substr(2, 9)}_${Date.now()}`;
+        localStorage.setItem("visitorSessionId", sessionId);
+      }
+
+      // Track the hit
+      await axios.post(`${API_BASE_URL}/visitor/hit`, { sessionId });
+
+      // Initial fetch of stats
+      fetchStats();
+    } catch (err) {
+      console.error("Error tracking visit:", err);
+    }
+  };
+
+  const fetchStats = async () => {
+    try {
+      const res = await axios.get(`${API_BASE_URL}/visitor/stats`);
+      if (res.data.success) {
+        setVisitorStats({
+          totalVisitors: res.data.totalVisitors,
+          onlineNow: res.data.onlineNow,
+        });
+      }
+    } catch (err) {
+      console.error("Error fetching visitor stats:", err);
+    }
+  };
+
+  trackVisit();
+
+  // Refresh stats every 30 seconds
+  const interval = setInterval(fetchStats, 30000);
+  return () => clearInterval(interval);
+}, []);
 
 
   const navigate = useNavigate();
@@ -200,6 +248,16 @@ const res = await axios.post(
 
       {/* -------- BOTTOM SECTION -------- */}
       <div className="footer-bottom">
+        <div className="footer-visitor-counter">
+          <div className="visitor-stat">
+            <FaUsers className="stat-icon" />
+            <span>Total Visitors: <strong>{visitorStats.totalVisitors}</strong></span>
+          </div>
+          <div className="visitor-stat">
+            <FaEye className="stat-icon live" />
+            <span>Online Now: <strong className="live-count">{visitorStats.onlineNow}</strong></span>
+          </div>
+        </div>
         <h5>© 2026 Code IT Consulting</h5> 
         <h5>Privacy & Cookie Policy</h5>
       </div>
