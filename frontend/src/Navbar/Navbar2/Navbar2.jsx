@@ -39,13 +39,14 @@ const Navbar2 = () => {
      <div className="max-w-7xl mx-auto h-full flex items-center justify-between px-4 lg:px-6">
 
 
+
           {/* LOGO */}
        <div className="flex items-center h-full shrink-0">
 
             <img
-              src="/Images/HomeImage.png"
+              src="/Images1/CodeIt_White.png"
               alt="Logo"
-              className="h-26 w-[130px] object-contain "
+              className="h-32 w-[160px] object-contain "
             />
           </div>
 

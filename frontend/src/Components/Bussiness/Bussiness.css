@@ -16,7 +16,7 @@
 .business-stats-section {
   flex: 1;
   min-height: 400px;
-  background-image: url('../../../public/Images/InnoSolutions/business-led.avif');
+  background-image: url('/Images/InnoSolutions/business-led.avif');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

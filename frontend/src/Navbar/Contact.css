@@ -476,7 +476,7 @@
   .contact-hero-banner {
     background: #007bff !important;
     -webkit-print-color-adjust: exact;
-    color-adjust: exact;
+    print-color-adjust: exact;
   }
   
   .contact-two-area {
@@ -487,6 +487,6 @@
   .btn-one {
     background: #007bff !important;
     -webkit-print-color-adjust: exact;
-    color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

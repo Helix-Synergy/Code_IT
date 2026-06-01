@@ -15,7 +15,7 @@
 
 /* ================= LEFT BOX ================= */
 .footer-left img {
-  width: 150px;
+  width: 10rem;
   margin-top: -29px !important;
   height: auto; /* FIXED */
   object-fit: contain; /* Optional but recommended */

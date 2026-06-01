@@ -153,7 +153,7 @@ const res = await axios.post(
 
       {/* -------- LEFT SECTION -------- */}
       <div className="footer-left">
-        <img src="/Images/HomeImage.png" alt="Code IT Consulting logo" />
+        <img src="/Images1/CodeIt_White.png" alt="Code IT Consulting logo" />
         <br />
         <br />
         <p>

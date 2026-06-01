@@ -147,11 +147,11 @@ const Contact = () => {
 
                         {/* Email & Phone */}
                         <a
-                          href="mailto:hello@codeitconsulting.co.in"
+                          href="mailto:hello@codeitconsulting.pro"
                           className="no-underline"
                         >
                           <p className="text-sm leading-6 text-[#121C27]">
-                            hello@codeitconsulting.co.in
+                            hello@codeitconsulting.pro
                             <br />
                             <i className="fa-solid fa-phone mr-1"></i>
                             7075782798
