@@ -1,6 +1,9 @@
 const express = require("express");
-const {Contact,GetContact}=require("../controllers/contactcontroller");
-const router1 = express.Router();
-router1.post("/contactform",Contact)
-router1.get("/getcontact",GetContact)
-module.exports = router1;
+const { Contact, GetContact } = require("../controllers/contactcontroller");
+const requireAdmin = require("../middleware/requireAdmin");
+const router = express.Router();
+
+router.post("/contactform", Contact);
+router.get("/getcontact", requireAdmin, GetContact);
+
+module.exports = router;
